@@ -11,13 +11,14 @@ import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
+@Transactional
 public class PagoService {
 
     @Inject
     PagoRepositoryImpl pagoRepositoryImpl;
 
     public List<Pago> buscarTodos() {
-        return (List<Pago>) this.pagoRepositoryImpl.findAll();
+        return this.pagoRepositoryImpl.findAll().list();
 
     }
 
@@ -39,11 +40,11 @@ public class PagoService {
 
     public void actualizar(Pago pagoActualizado, Integer id) {
         Pago pagoBase = this.buscarPorId(id);
-        pagoBase.setPedidoId(5);
-        pagoBase.setTotal(200.20);
-        pagoBase.setEstado("CANCELADO");
-        pagoBase.setFecha(LocalDate.of(2012, 01, 03));
-        pagoBase.setMetodo("tarjeta");
+        pagoBase.setPedidoId(pagoActualizado.getPedidoId());
+        pagoBase.setTotal(pagoActualizado.getTotal());
+        pagoBase.setEstado(pagoActualizado.getEstado());
+        pagoBase.setFecha(pagoActualizado.getFecha());
+        pagoBase.setMetodo(pagoActualizado.getMetodo());
 
     }
 
